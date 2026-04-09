@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+pydantic-settings
+python-dotenv
+psutil
+python-multipart
+aiofiles
+opencv-python
+ultralytics
+nvidia-ml-py

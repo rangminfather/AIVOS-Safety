@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+aivos.db
+uploads/videos/*
+!uploads/videos/.gitkeep

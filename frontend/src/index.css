@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --color-app-bg: #0f172a;
+  --color-app-panel: #111827;
+  --color-app-card: #162033;
+  --color-app-card-2: #0f1a2e;
+  --color-app-border: rgba(148, 163, 184, 0.14);
+  --color-app-text: #e5eefc;
+  --color-app-soft: #94a3b8;
+  --color-app-muted: #64748b;
+  --color-brand-500: #3b82f6;
+  --color-brand-400: #60a5fa;
+  --color-success-500: #22c55e;
+  --color-warning-500: #f59e0b;
+  --color-danger-500: #ef4444;
+  --font-sans: "Pretendard", "Segoe UI", "Noto Sans KR", sans-serif;
+  --shadow-panel: 0 20px 45px rgba(2, 6, 23, 0.28);
+}
+
+/* ── 기존 컴포넌트 호환 CSS 변수 ─────────────────────────────── */
+:root {
+  --bg-base:        #0f172a;
+  --bg-surface:     #16233f;
+  --bg-elevated:    #1a2d4a;
+  --bg-hover:       rgba(59,130,246,0.12);
+  --border:         rgba(148,163,184,0.15);
+  --border-muted:   rgba(148,163,184,0.08);
+  --border-strong:  rgba(148,163,184,0.28);
+  --text-primary:   #e5eefc;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
+  --text-link:      #60a5fa;
+  --accent-blue:    #3b82f6;
+  --status-contact:     #ef4444;
+  --status-contact-bg:  rgba(239,68,68,0.12);
+  --status-critical:    #f97316;
+  --status-critical-bg: rgba(249,115,22,0.12);
+  --status-warning:     #eab308;
+  --status-warning-bg:  rgba(234,179,8,0.12);
+  --status-safe:        #22c55e;
+  --status-safe-bg:     rgba(34,197,94,0.12);
+  --font-mono: 'JetBrains Mono','Roboto Mono','Consolas',ui-monospace,monospace;
+  --radius:    8px;
+  --radius-sm: 6px;
+  --radius-lg: 12px;
+  --navbar-height: 54px;
+  --header-height: 56px;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-app-text);
+    background:
+      radial-gradient(circle at top left, rgba(59, 130, 246, 0.16), transparent 24%),
+      radial-gradient(circle at top right, rgba(34, 197, 94, 0.08), transparent 18%),
+      linear-gradient(180deg, #0f172a 0%, #0b1220 100%);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── 폼 요소 다크 테마 강제 ──────────────────────────────────── */
+  input,
+  select,
+  textarea {
+    font: inherit;
+    background: rgba(15, 23, 42, 0.7) !important;
+    color: #e2e8f0 !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+    border-radius: 8px;
+    padding: 7px 11px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: rgba(59, 130, 246, 0.5) !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: #475569 !important;
+  }
+  select option {
+    background: #0f1a2e;
+    color: #e2e8f0;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  /* ── Recharts 글자색 강제 ────────────────────────────────────── */
+  .recharts-cartesian-axis-tick text,
+  .recharts-legend-item-text {
+    fill: #94a3b8 !important;
+    color: #94a3b8 !important;
+  }
+  .recharts-tooltip-wrapper .recharts-default-tooltip {
+    background: #16233f !important;
+    border: 1px solid rgba(148,163,184,0.2) !important;
+    color: #e2e8f0 !important;
+  }
+  .recharts-default-tooltip .recharts-tooltip-label {
+    color: #e2e8f0 !important;
+  }
+  .recharts-default-tooltip .recharts-tooltip-item {
+    color: #cbd5e1 !important;
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply min-h-screen bg-transparent text-app-text;
+  }
+
+  .app-panel {
+    @apply rounded-[28px] border border-white/10 bg-[linear-gradient(180deg,rgba(17,24,39,0.92),rgba(15,23,42,0.9))] shadow-[var(--shadow-panel)];
+  }
+
+  .app-card {
+    @apply rounded-3xl border border-white/10 bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)];
+  }
+
+  .app-badge {
+    @apply inline-flex items-center justify-center rounded-full border px-3 py-1 text-xs font-semibold;
+  }
+
+  .app-badge-success {
+    @apply border-emerald-400/20 bg-emerald-500/15 text-emerald-300;
+  }
+
+  .app-badge-warning {
+    @apply border-amber-400/20 bg-amber-500/15 text-amber-300;
+  }
+
+  .app-badge-neutral {
+    @apply border-slate-400/15 bg-slate-400/10 text-slate-300;
+  }
+
+  .app-badge-accent {
+    @apply border-blue-400/25 bg-blue-500/15 text-blue-200;
+  }
+
+  .app-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 px-4 py-2.5 text-sm font-medium transition duration-150 ease-in-out;
+  }
+
+  .app-button-primary {
+    @apply border-blue-400/30 bg-linear-to-r from-blue-600 to-blue-500 text-white shadow-[0_10px_30px_rgba(37,99,235,0.32)] hover:border-blue-300/40 hover:from-blue-500 hover:to-blue-400;
+  }
+
+  .app-button-ghost {
+    @apply bg-white/[0.04] text-slate-100 hover:border-blue-400/30 hover:bg-blue-500/10;
+  }
+
+  .app-button-danger {
+    @apply border-red-400/25 bg-red-500/15 text-red-100 hover:border-red-300/35 hover:bg-red-500/20;
+  }
+
+  .app-input {
+    @apply h-12 rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-slate-100 outline-none transition duration-150 ease-in-out placeholder:text-slate-500 focus:border-blue-400/40 focus:ring-4 focus:ring-blue-500/10;
+  }
+}

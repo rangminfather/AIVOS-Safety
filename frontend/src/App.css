@@ -1,0 +1,77 @@
+/* App.css — AIVOS 전용 컴포넌트 클래스 */
+
+/* ── 카드 / 패널 ─────────────────────────────── */
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.panel + .panel {
+  margin-top: 10px;
+}
+.panel-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+/* ── 상태 배지 ────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+}
+.badge-contact  { color: var(--status-contact);  background: var(--status-contact-bg);  border-color: var(--status-contact)44; }
+.badge-critical { color: var(--status-critical); background: var(--status-critical-bg); border-color: var(--status-critical)44; }
+.badge-warning  { color: var(--status-warning);  background: var(--status-warning-bg);  border-color: var(--status-warning)44; }
+.badge-safe     { color: var(--status-safe);     background: var(--status-safe-bg);     border-color: var(--status-safe)44; }
+
+/* ── 버튼 ────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border-strong); }
+.btn-primary { background: #1a3a6b; color: #60a5fa; border-color: #2563eb; }
+.btn-primary:hover { background: #1e4080; color: #93c5fd; }
+.btn-danger  { background: #450a0a; color: var(--status-contact); border-color: var(--status-contact)66; }
+.btn-danger:hover { background: #5c1111; }
+.btn-success { background: #052e16; color: var(--status-safe); border-color: var(--status-safe)66; }
+.btn-success:hover { background: #063d1e; }
+.btn-ghost   { background: transparent; border-color: transparent; color: var(--text-muted); }
+.btn-ghost:hover { background: var(--bg-elevated); color: var(--text-secondary); border-color: var(--border); }
+.btn-sm { padding: 3px 9px; font-size: 11px; }
+
+/* ── CONTACT 점멸 애니메이션 ─────────────────── */
+@keyframes pulse-danger {
+  0%, 100% { border-color: var(--status-contact); box-shadow: 0 0 0 0 rgba(255,77,79,0.4); }
+  50%       { border-color: #ff8080;               box-shadow: 0 0 0 5px rgba(255,77,79,0); }
+}
+.pulse-danger { animation: pulse-danger 1.2s ease infinite; }
+
+/* ── 스크롤바 ────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }

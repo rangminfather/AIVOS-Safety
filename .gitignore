@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.env
+.venv
+venv/
+env/
+
+# Node.js
+node_modules/
+frontend/dist/
+
+# Model weights (large binary files)
+*.pt
+*.pth
+*.onnx
+*.torchscript
+
+# Datasets (large)
+datasets/
+
+# Training runs / logs
+runs/
+backend/models/runs/
+training_*.log
+logs/
+*.log
+
+# Database
+*.db
+*.sqlite3
+
+# Uploads (user data)
+backend/uploads/
+
+# Local dev tool settings
+.claude/
+.telecode/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Screenshots / temp docs
+스크린샷*.png
+*.hwpx
+play.txt
+rstp.txt
+제목\ 없음.txt
+"제목 없음.txt"
+AIVOS\ 플랫폼에 대해.txt
+"AIVOS 플랫폼에 대해.txt"
+📘*.txt
